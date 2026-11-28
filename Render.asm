@@ -3,6 +3,7 @@
 INCLUDE Frontier.inc
 
 .data
+BlankTile    BYTE TileWidth DUP(' '),0
 
 .code
 ;-----------------------------------------------------
@@ -98,6 +99,24 @@ DrawTile PROC USES eax ebx ecx edx esi
 ; Receives: EAX = cell
 ; Returns: nothing
 ;-----------------------------------------------------
+    mov ebx,eax                 ; EBX = cell
+    call TileBackground         ; EAX = background color
+    mov ecx,eax                 ; ECX = background color
+    mov eax,ebx
+    call TileCorner             ; DH, DL = top-left corner
+    mov eax,ecx
+    shl eax,4                   ; the background goes in the high 4 bits
+    add eax,lightGray
+    mov esi,OFFSET BlankTile
+    push edx                    ; save the corner
+    push ecx
+    mov ecx,TileHeight
+FillRow:
+    call WriteAt                ; one row of spaces in the tile's color
+    inc dh
+    loop FillRow
+    pop ecx
+    pop edx
     ret
 DrawTile ENDP
 

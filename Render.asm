@@ -7,6 +7,7 @@ BlankTile    BYTE TileWidth DUP(' '),0
 MineText     BYTE "<$$>",0
 PlayerBadge  BYTE " P ",0
 BotBadge     BYTE " B ",0
+StickFigure  BYTE "/|\",0
 TitleText    BYTE "FRONTIER",0
 
 .code
@@ -162,11 +163,21 @@ PlayerHere:
     mov esi,OFFSET PlayerBadge
     mov eax,blue
 DrawIt:                         ; EAX = team color, ESI = badge text
+    cmp eax,ecx
+    jne BadgeColor
+    add eax,8                   ; lightBlue = blue + 8, lightRed = red + 8
+BadgeColor:
     shl eax,4                   ; the badge color is the background
     add eax,white
     add dh,2
     add dl,3
     call WriteAt                ; " P " or " B " on the third row
+    inc dh
+    mov eax,ecx
+    shl eax,4
+    add eax,white
+    mov esi,OFFSET StickFigure
+    call WriteAt                ; the stick figure on the fourth row
 Done:
     ret
 DrawSoldier ENDP

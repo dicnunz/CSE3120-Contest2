@@ -72,4 +72,21 @@ BotMine:
     ret
 TileBackground ENDP
 
+
+;-----------------------------------------------------
+TileCorner PROC USES eax
+;
+; Finds the screen position of a tile's top-left corner.
+; Receives: EAX = cell
+; Returns: DH = screen row, DL = screen column (EDX changed)
+;-----------------------------------------------------
+    call CellToRowCol           ; EAX = row, EDX = column
+    imul edx,edx,TileWidth
+    add edx,BoardLeft           ; DL = column * 9 + 1, DH = 0
+    imul eax,eax,TileHeight
+    add eax,BoardTop
+    mov dh,al                   ; DH = row * 4 + 1
+    ret
+TileCorner ENDP
+
 END

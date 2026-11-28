@@ -53,3 +53,4 @@ NewBoard PROTO
 WriteAt PROTO                   ; Render.asm
 WriteTwoDigits PROTO
 TileBackground PROTO
+TileCorner PROTO

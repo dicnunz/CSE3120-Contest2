@@ -169,4 +169,17 @@ DrawScreen PROC USES eax edx
     ret
 DrawScreen ENDP
 
+
+;-----------------------------------------------------
+SetupConsole PROC USES eax ecx edx
+;
+; Names the console window, hides the blinking cursor so it doesn't
+; jump around the board while it is drawn, and clears the screen.
+; Receives: nothing
+; Returns: nothing
+;-----------------------------------------------------
+    call Clrscr
+    ret
+SetupConsole ENDP
+
 END

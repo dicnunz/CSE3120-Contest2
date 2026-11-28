@@ -12,6 +12,7 @@
 INCLUDE Frontier.inc
 .code
 main PROC
+    call SetupConsole           ; window title, hidden cursor, clear screen
     call Randomize              ; seed RandomRange so every board is new
     call NewBoard
     call DrawScreen

@@ -152,4 +152,21 @@ TileLoop:
     ret
 DrawBoard ENDP
 
+
+;-----------------------------------------------------
+DrawScreen PROC USES eax edx
+;
+; Draws the whole screen: the title line, the board and the side panel.
+; Receives: nothing
+; Returns: nothing
+;-----------------------------------------------------
+    call DrawBoard
+    mov eax,lightGray + (black * 16)
+    call SetTextColor           ; back to normal colors
+    mov dh,BoardTop + BoardSize * TileHeight + 2
+    mov dl,0
+    call Gotoxy                 ; park the cursor under the board
+    ret
+DrawScreen ENDP
+
 END

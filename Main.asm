@@ -14,6 +14,7 @@ INCLUDE Frontier.inc
 main PROC
     call Randomize              ; seed RandomRange so every board is new
     call NewBoard
+    call DrawScreen
     exit
 main ENDP
 END main

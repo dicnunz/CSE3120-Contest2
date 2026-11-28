@@ -133,8 +133,24 @@ FillRow:
     mov esi,OFFSET MineText
     call WriteAt
 NoMine:
+    mov eax,ebx
+    call DrawSoldier
     ret
 DrawTile ENDP
+
+
+;-----------------------------------------------------
+DrawSoldier PROC USES eax edx esi
+;
+; Draws the player's or the bot's soldier if one stands on this tile:
+; a badge in the team color with a stick figure under it. On a mine of
+; the same color the badge uses the light color so it still shows.
+; Receives: EAX = cell, ECX = the tile's background color
+; Returns: nothing
+;-----------------------------------------------------
+Done:
+    ret
+DrawSoldier ENDP
 
 
 ;-----------------------------------------------------

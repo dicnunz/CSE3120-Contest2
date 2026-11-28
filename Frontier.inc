@@ -55,6 +55,7 @@ WriteTwoDigits PROTO
 TileBackground PROTO
 TileCorner PROTO
 DrawTile PROTO
+DrawSoldier PROTO
 DrawBoard PROTO
 DrawHeader PROTO
 DrawScreen PROTO

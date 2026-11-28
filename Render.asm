@@ -4,6 +4,7 @@ INCLUDE Frontier.inc
 
 .data
 BlankTile    BYTE TileWidth DUP(' '),0
+MineText     BYTE "<$$>",0
 
 .code
 ;-----------------------------------------------------
@@ -117,6 +118,20 @@ FillRow:
     loop FillRow
     pop ecx
     pop edx
+    inc dl
+    call Gotoxy                 ; one column in from the corner
+    mov eax,ebx
+    call WriteTwoDigits         ; the tile number, 00 to 24
+    cmp CellType[ebx],CellEmpty
+    je NoMine
+    add dl,2                    ; the mark starts 3 columns in
+    inc dh                      ; on the second row
+    mov eax,ecx
+    shl eax,4
+    add eax,yellow
+    mov esi,OFFSET MineText
+    call WriteAt
+NoMine:
     ret
 DrawTile ENDP
 

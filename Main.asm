@@ -21,7 +21,13 @@ main PROC
     call SetupConsole           ; window title, hidden cursor, clear screen
     call Randomize              ; seed RandomRange so every board is new
     call NewBoard
+GameLoop:
     call DrawScreen
+    call ReadCommand            ; AL = a Cmd value
+    cmp al,CmdQuit
+    je QuitGame
+    jmp GameLoop
+QuitGame:
     exit
 main ENDP
 
@@ -36,6 +42,19 @@ ReadCommand PROC USES ecx esi
 ; Returns: AL = CmdUp, CmdDown, CmdLeft, CmdRight, CmdNext, CmdNewRun,
 ;          CmdQuit, or CmdNone for any other key (EAX changed)
 ;-----------------------------------------------------
+    call ReadChar               ; AL = ASCII code, AH = scan code
+FindKey:
+    mov esi,0
+    mov ecx,LENGTHOF KeyCodes
+CheckKey:
+    cmp al,KeyCodes[esi]
+    je Found
+    inc esi
+    loop CheckKey
+    mov al,CmdNone              ; not one of the game's keys
+    ret
+Found:
+    mov al,KeyCmds[esi]
     ret
 ReadCommand ENDP
 END main

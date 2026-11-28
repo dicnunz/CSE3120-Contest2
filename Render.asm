@@ -89,4 +89,16 @@ TileCorner PROC USES eax
     ret
 TileCorner ENDP
 
+
+;-----------------------------------------------------
+DrawTile PROC USES eax ebx ecx edx esi
+;
+; Draws one tile: its background, its number in the top-left corner,
+; the <$$> mark if it has a mine, and a soldier standing on it.
+; Receives: EAX = cell
+; Returns: nothing
+;-----------------------------------------------------
+    ret
+DrawTile ENDP
+
 END

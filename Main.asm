@@ -15,6 +15,7 @@ INCLUDE Frontier.inc
 KeyCodes    BYTE 'w', 's', 'a', 'd', ' ', 0Dh, 'r', 'q'
 KeyCmds     BYTE CmdUp, CmdDown, CmdLeft, CmdRight
             BYTE CmdNext, CmdNext, CmdNewRun, CmdQuit
+ArrowCodes  BYTE 48h, 50h, 4Bh, 4Dh   ; scan codes of up, down, left, right
 
 .code
 main PROC
@@ -43,6 +44,13 @@ ReadCommand PROC USES ecx esi
 ;          CmdQuit, or CmdNone for any other key (EAX changed)
 ;-----------------------------------------------------
     call ReadChar               ; AL = ASCII code, AH = scan code
+    cmp al,0
+    je ArrowKey                 ; arrow keys come back with AL = 0
+    cmp al,'A'
+    jb FindKey
+    cmp al,'Z'
+    ja FindKey
+    add al,'a' - 'A'            ; capital letters work like small ones
 FindKey:
     mov esi,0
     mov ecx,LENGTHOF KeyCodes
@@ -52,6 +60,16 @@ CheckKey:
     inc esi
     loop CheckKey
     mov al,CmdNone              ; not one of the game's keys
+    ret
+ArrowKey:
+    mov esi,0
+    mov ecx,LENGTHOF ArrowCodes
+CheckArrow:
+    cmp ah,ArrowCodes[esi]
+    je Found                    ; same order as w, s, a, d in KeyCmds
+    inc esi
+    loop CheckArrow
+    mov al,CmdNone
     ret
 Found:
     mov al,KeyCmds[esi]

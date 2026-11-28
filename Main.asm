@@ -89,6 +89,18 @@ PlayTurn PROC USES eax ebx ecx edx esi edi
 ; Receives: AL = command from ReadCommand
 ; Returns: nothing
 ;-----------------------------------------------------
+    cmp al,CmdUp
+    jb Done
+    cmp al,CmdRight
+    ja Done                     ; not a move key
+    movzx ebx,al                ; EBX = direction
+    mov esi,OFFSET PlayerCell
+    mov edi,OFFSET BotCell
+    mov cl,CellPlayer
+    call MoveSoldier            ; EAX = MoveBlocked, MoveDone or MoveTook
+    cmp eax,MoveBlocked
+    je Done                     ; still your move
+Done:
     ret
 PlayTurn ENDP
 END main

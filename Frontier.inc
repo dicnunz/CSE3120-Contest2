@@ -56,5 +56,6 @@ TileBackground PROTO
 TileCorner PROTO
 DrawTile PROTO
 DrawBoard PROTO
+DrawHeader PROTO
 DrawScreen PROTO
 SetupConsole PROTO

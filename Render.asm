@@ -5,6 +5,7 @@ INCLUDE Frontier.inc
 .data
 BlankTile    BYTE TileWidth DUP(' '),0
 MineText     BYTE "<$$>",0
+TitleText    BYTE "FRONTIER",0
 
 .code
 ;-----------------------------------------------------
@@ -154,12 +155,29 @@ DrawBoard ENDP
 
 
 ;-----------------------------------------------------
+DrawHeader PROC USES eax edx esi
+;
+; Draws the title line above the board.
+; Receives: nothing
+; Returns: nothing
+;-----------------------------------------------------
+    mov dh,0
+    mov dl,BoardLeft
+    mov eax,white + (black * 16)
+    mov esi,OFFSET TitleText
+    call WriteAt
+    ret
+DrawHeader ENDP
+
+
+;-----------------------------------------------------
 DrawScreen PROC USES eax edx
 ;
 ; Draws the whole screen: the title line, the board and the side panel.
 ; Receives: nothing
 ; Returns: nothing
 ;-----------------------------------------------------
+    call DrawHeader
     call DrawBoard
     mov eax,lightGray + (black * 16)
     call SetTextColor           ; back to normal colors

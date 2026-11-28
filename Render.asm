@@ -5,6 +5,8 @@ INCLUDE Frontier.inc
 .data
 BlankTile    BYTE TileWidth DUP(' '),0
 MineText     BYTE "<$$>",0
+PlayerBadge  BYTE " P ",0
+BotBadge     BYTE " B ",0
 TitleText    BYTE "FRONTIER",0
 
 .code
@@ -148,6 +150,23 @@ DrawSoldier PROC USES eax edx esi
 ; Receives: EAX = cell, ECX = the tile's background color
 ; Returns: nothing
 ;-----------------------------------------------------
+    call TileCorner             ; DH, DL = top-left corner
+    cmp al,PlayerCell
+    je PlayerHere
+    cmp al,BotCell
+    jne Done                    ; nobody on this tile
+    mov esi,OFFSET BotBadge
+    mov eax,red
+    jmp DrawIt
+PlayerHere:
+    mov esi,OFFSET PlayerBadge
+    mov eax,blue
+DrawIt:                         ; EAX = team color, ESI = badge text
+    shl eax,4                   ; the badge color is the background
+    add eax,white
+    add dh,2
+    add dl,3
+    call WriteAt                ; " P " or " B " on the third row
 Done:
     ret
 DrawSoldier ENDP

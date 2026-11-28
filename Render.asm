@@ -135,4 +135,21 @@ NoMine:
     ret
 DrawTile ENDP
 
+
+;-----------------------------------------------------
+DrawBoard PROC USES eax ecx
+;
+; Draws all 25 tiles.
+; Receives: nothing
+; Returns: nothing
+;-----------------------------------------------------
+    mov eax,0
+    mov ecx,CellCount
+TileLoop:
+    call DrawTile
+    inc eax
+    loop TileLoop
+    ret
+DrawBoard ENDP
+
 END

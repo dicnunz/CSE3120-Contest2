@@ -55,3 +55,4 @@ WriteTwoDigits PROTO
 TileBackground PROTO
 TileCorner PROTO
 DrawTile PROTO
+DrawBoard PROTO

@@ -40,6 +40,10 @@ CmdNext     = 5                 ; space or enter
 CmdNewRun   = 6                 ; r
 CmdQuit     = 7                 ; q
 
+MoveBlocked = 0                 ; values MoveSoldier returns in EAX
+MoveDone    = 1
+MoveTook    = 2                 ; moved and took a mine
+
 EXTERNDEF CellType:BYTE, PlayerCell:BYTE, BotCell:BYTE  ; Board.asm
 EXTERNDEF PlayerPoints:DWORD, BotPoints:DWORD, TurnNumber:DWORD
 EXTERNDEF BoardLevel:DWORD, GamePhase:DWORD
@@ -50,6 +54,7 @@ IsOffLimits PROTO
 ResetBoard PROTO
 PlaceMines PROTO
 NewBoard PROTO
+MoveSoldier PROTO
 WriteAt PROTO                   ; Render.asm
 WriteTwoDigits PROTO
 TileBackground PROTO

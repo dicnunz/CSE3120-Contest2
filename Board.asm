@@ -168,4 +168,19 @@ NewBoard PROC
     ret
 NewBoard ENDP
 
+
+;-----------------------------------------------------
+MoveSoldier PROC USES ebx ecx edx esi edi
+;
+; Moves one soldier a step and takes the mine it lands on.
+; Receives: ESI = OFFSET of the moving soldier's cell (PlayerCell or BotCell)
+;           EDI = OFFSET of the other soldier's cell
+;           EBX = direction, CL = CellPlayer or CellBot for the mover
+; Returns: EAX = MoveBlocked, MoveDone or MoveTook
+;-----------------------------------------------------
+Blocked:
+    mov eax,MoveBlocked
+    ret
+MoveSoldier ENDP
+
 END

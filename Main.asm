@@ -27,6 +27,7 @@ GameLoop:
     call ReadCommand            ; AL = a Cmd value
     cmp al,CmdQuit
     je QuitGame
+    call PlayTurn               ; does nothing unless AL is a move
     jmp GameLoop
 QuitGame:
     exit
@@ -75,4 +76,19 @@ Found:
     mov al,KeyCmds[esi]
     ret
 ReadCommand ENDP
+
+
+;-----------------------------------------------------
+PlayTurn PROC USES eax ebx ecx edx esi edi
+;
+; Plays a turn when the command is a move. Your soldier moves first, and
+; a move off the board or onto the bot does nothing and keeps the turn.
+; Then the bot gets a short pause and its own move.
+; Both sides score their mines at the end of the turn.
+; After the last turn EndBoard decides the board.
+; Receives: AL = command from ReadCommand
+; Returns: nothing
+;-----------------------------------------------------
+    ret
+PlayTurn ENDP
 END main

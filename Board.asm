@@ -178,6 +178,23 @@ MoveSoldier PROC USES ebx ecx edx esi edi
 ;           EBX = direction, CL = CellPlayer or CellBot for the mover
 ; Returns: EAX = MoveBlocked, MoveDone or MoveTook
 ;-----------------------------------------------------
+    movzx eax,BYTE PTR [esi]
+    call NeighborCell           ; EAX = the cell to step into
+    cmp eax,NoCell
+    je Blocked                  ; the edge of the board
+    cmp al,[edi]
+    je Blocked                  ; the other soldier is standing there
+    mov [esi],al
+    mov edx,eax                 ; EDX = the new cell, to index CellType
+    mov eax,MoveDone
+    cmp CellType[edx],CellEmpty
+    je Moved                    ; no mine here
+    cmp CellType[edx],cl
+    je Moved                    ; already the mover's mine
+    mov CellType[edx],cl        ; take the mine
+    mov eax,MoveTook
+Moved:
+    ret
 Blocked:
     mov eax,MoveBlocked
     ret

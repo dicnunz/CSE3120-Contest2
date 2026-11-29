@@ -7,5 +7,8 @@
 ; Revisions: see the commit history
 
 INCLUDE Frontier.inc
+.data
+Stats RunStats <>
+
 .code
 END

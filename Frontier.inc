@@ -48,6 +48,13 @@ EXTERNDEF CellType:BYTE, PlayerCell:BYTE, BotCell:BYTE  ; Board.asm
 EXTERNDEF PlayerPoints:DWORD, BotPoints:DWORD, TurnNumber:DWORD
 EXTERNDEF BoardLevel:DWORD, GamePhase:DWORD
 
+RunStats STRUCT
+BoardsDealt DWORD 0
+MinesTaken  DWORD 0
+MinesStolen DWORD 0
+Bumps       DWORD 0
+RunStats ENDS
+EXTERNDEF Stats:RunStats
 CellToRowCol PROTO              ; Board.asm
 NeighborCell PROTO
 IsOffLimits PROTO

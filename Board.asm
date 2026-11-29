@@ -160,11 +160,16 @@ PlaceMines ENDP
 NewBoard PROC
 ;
 ; Sets up a fresh board for the current BoardLevel.
+; Counts the board and clears the per-board stats.
 ; Receives: nothing
 ; Returns: nothing
 ;-----------------------------------------------------
     call ResetBoard
     call PlaceMines
+    inc Stats.BoardsDealt
+    mov Stats.MinesTaken,0
+    mov Stats.MinesStolen,0
+    mov Stats.Bumps,0
     ret
 NewBoard ENDP
 

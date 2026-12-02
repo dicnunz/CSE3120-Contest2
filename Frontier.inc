@@ -73,4 +73,5 @@ DrawSoldier PROTO
 DrawBoard PROTO
 DrawHeader PROTO
 DrawScreen PROTO
+ClearPanelLine PROTO
 SetupConsole PROTO

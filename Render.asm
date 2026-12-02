@@ -9,6 +9,7 @@ PlayerBadge  BYTE " P ",0
 BotBadge     BYTE " B ",0
 StickFigure  BYTE "/|\",0
 TitleText    BYTE "FRONTIER",0
+BlankLine    BYTE PanelWidth DUP(' '),0
 
 .code
 ;-----------------------------------------------------
@@ -44,6 +45,22 @@ TwoDigits:
     call WriteDec
     ret
 WriteTwoDigits ENDP
+
+
+;-----------------------------------------------------
+ClearPanelLine PROC USES eax edx esi
+;
+; Blanks one line of the side panel, so shorter text doesn't leave old
+; letters behind.
+; Receives: DH = row
+; Returns: nothing
+;-----------------------------------------------------
+    mov dl,PanelLeft
+    mov eax,lightGray + (black * 16)
+    mov esi,OFFSET BlankLine
+    call WriteAt
+    ret
+ClearPanelLine ENDP
 
 
 ;-----------------------------------------------------

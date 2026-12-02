@@ -214,6 +214,15 @@ CountMines PROC USES ecx esi
 ; Returns: EAX = number of mines that side owns
 ;-----------------------------------------------------
     mov eax,0
+    mov esi,0
+    mov ecx,CellCount
+CheckCell:
+    cmp CellType[esi],bl
+    jne NextCell
+    inc eax
+NextCell:
+    inc esi
+    loop CheckCell
     ret
 CountMines ENDP
 

@@ -10,6 +10,8 @@ BotBadge     BYTE " B ",0
 StickFigure  BYTE "/|\",0
 TitleText    BYTE "FRONTIER",0
 BlankLine    BYTE PanelWidth DUP(' '),0
+PointsText   BYTE "points   ",0
+MineWord     BYTE " mine",0
 
 .code
 ;-----------------------------------------------------
@@ -261,6 +263,22 @@ DrawSideScore PROC USES eax ebx edx esi
     call ClearPanelLine
     mov dl,PanelLeft
     call WriteAt                ; YOU or BOT in the team color
+    mov dl,PanelLeft + 6
+    call Gotoxy
+    mov eax,white + (black * 16)
+    call SetTextColor
+    mov eax,ebx
+    call WriteDec               ; points
+    mov dl,PanelLeft + 11
+    mov eax,lightGray + (black * 16)
+    mov esi,OFFSET PointsText
+    call WriteAt
+    mov bl,cl
+    call CountMines             ; EAX = mines this side owns
+    call WriteDec
+    mov edx,OFFSET MineWord
+    call WriteString
+    call WritePluralS
     ret
 DrawSideScore ENDP
 

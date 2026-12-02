@@ -55,6 +55,7 @@ MinesStolen DWORD 0
 Bumps       DWORD 0
 RunStats ENDS
 EXTERNDEF Stats:RunStats
+AppendText PROTO
 CellToRowCol PROTO              ; Board.asm
 NeighborCell PROTO
 IsOffLimits PROTO

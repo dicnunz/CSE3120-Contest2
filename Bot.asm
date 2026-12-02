@@ -99,8 +99,27 @@ RowDone:
     ja ColumnDone
     mov TryOrder[1],CmdLeft
 ColumnDone:
+    mov esi,0
+    mov ecx,LENGTHOF TryOrder
+TryNext:
+    movzx ebx,TryOrder[esi]
+    cmp ebx,CmdNone
+    je Skip                     ; nothing to fix on that axis
+    movzx eax,BotCell
+    call NeighborCell           ; EAX = the cell that way
+    cmp eax,NoCell
+    je Skip                     ; off the board
+    cmp al,PlayerCell
+    je Skip                     ; the player is there
+    mov eax,ebx                 ; this way works
+    ret
+Skip:
+    inc esi
+    loop TryNext
     mov eax,CmdNone
     ret
 ChooseBotDirection ENDP
+
+
 
 END

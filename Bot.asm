@@ -45,6 +45,25 @@ FindBotGoal PROC USES ebx ecx edx esi
 ; Returns: EAX = goal cell
 ;-----------------------------------------------------
     movzx esi,PlayerCell        ; ESI = goal so far
+    mov edx,CellCount           ; EDX = best distance, more than any real one
+    mov ecx,CellCount           ; ECX = cell + 1, counts 25 down to 1
+CheckCell:
+    mov ebx,ecx
+    dec ebx                     ; EBX = cell, 24 down to 0
+    cmp CellType[ebx],CellEmpty
+    je NextCell                 ; no mine
+    cmp CellType[ebx],CellBot
+    je NextCell                 ; already the bot's
+    cmp bl,PlayerCell
+    je NextCell                 ; the player is standing on it
+    movzx eax,BotCell
+    call CellDistance           ; EAX = steps from the bot to this mine
+    cmp eax,edx
+    jae NextCell                ; not closer than the best so far
+    mov edx,eax
+    mov esi,ebx
+NextCell:
+    loop CheckCell
     mov eax,esi
     ret
 FindBotGoal ENDP

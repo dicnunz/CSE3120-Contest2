@@ -66,6 +66,7 @@ MoveSoldier PROTO
 CountMines PROTO
 ScoreTurn PROTO
 CellDistance PROTO              ; Bot.asm
+FindBotGoal PROTO
 WriteAt PROTO                   ; Render.asm
 WriteTwoDigits PROTO
 TileBackground PROTO

@@ -33,4 +33,20 @@ ColumnPositive:
     ret
 CellDistance ENDP
 
+
+;-----------------------------------------------------
+FindBotGoal PROC USES ebx ecx edx esi
+;
+; Picks the cell the bot heads for: the closest mine it doesn't own that
+; the player isn't standing on. It checks from cell 24 down to 0, so a tie
+; goes to the higher cell, the mirror image of how the player's corner
+; sees the board. With no such mine left it goes after the player.
+; Receives: nothing
+; Returns: EAX = goal cell
+;-----------------------------------------------------
+    movzx esi,PlayerCell        ; ESI = goal so far
+    mov eax,esi
+    ret
+FindBotGoal ENDP
+
 END

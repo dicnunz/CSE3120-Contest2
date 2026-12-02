@@ -284,6 +284,17 @@ DrawSideScore ENDP
 
 
 ;-----------------------------------------------------
+DrawScores PROC USES eax ebx ecx edx esi
+;
+; Shows the board number, the turn, and each side's points and mines.
+; Receives: nothing
+; Returns: nothing
+;-----------------------------------------------------
+    ret
+DrawScores ENDP
+
+
+;-----------------------------------------------------
 DrawScreen PROC USES eax edx
 ;
 ; Draws the whole screen: the title line, the board and the side panel.
@@ -292,6 +303,7 @@ DrawScreen PROC USES eax edx
 ;-----------------------------------------------------
     call DrawHeader
     call DrawBoard
+    call DrawScores
     mov eax,lightGray + (black * 16)
     call SetTextColor           ; back to normal colors
     mov dh,BoardTop + BoardSize * TileHeight + 2

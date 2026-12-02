@@ -100,6 +100,7 @@ PlayTurn PROC USES eax ebx ecx edx esi edi
     call MoveSoldier            ; EAX = MoveBlocked, MoveDone or MoveTook
     cmp eax,MoveBlocked
     je Done                     ; still your move
+    call ScoreTurn
 Done:
     ret
 PlayTurn ENDP

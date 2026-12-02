@@ -226,4 +226,22 @@ NextCell:
     ret
 CountMines ENDP
 
+
+;-----------------------------------------------------
+ScoreTurn PROC USES eax ebx
+;
+; Gives each side 1 point for every mine it owns, then starts the next turn.
+; Receives: nothing
+; Returns: nothing
+;-----------------------------------------------------
+    mov bl,CellPlayer
+    call CountMines
+    add PlayerPoints,eax
+    mov bl,CellBot
+    call CountMines
+    add BotPoints,eax
+    inc TurnNumber
+    ret
+ScoreTurn ENDP
+
 END

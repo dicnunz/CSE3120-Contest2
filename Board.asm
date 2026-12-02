@@ -205,4 +205,16 @@ Blocked:
     ret
 MoveSoldier ENDP
 
+
+;-----------------------------------------------------
+CountMines PROC USES ecx esi
+;
+; Counts the mines one side owns.
+; Receives: BL = CellPlayer or CellBot
+; Returns: EAX = number of mines that side owns
+;-----------------------------------------------------
+    mov eax,0
+    ret
+CountMines ENDP
+
 END

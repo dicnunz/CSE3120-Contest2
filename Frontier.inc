@@ -62,6 +62,7 @@ ResetBoard PROTO
 PlaceMines PROTO
 NewBoard PROTO
 MoveSoldier PROTO
+CountMines PROTO
 WriteAt PROTO                   ; Render.asm
 WriteTwoDigits PROTO
 TileBackground PROTO

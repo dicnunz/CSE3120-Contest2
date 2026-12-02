@@ -79,6 +79,26 @@ ChooseBotDirection PROC USES ebx ecx edx esi
 ; Returns: EAX = CmdUp, CmdDown, CmdLeft or CmdRight,
 ;          or CmdNone if every way is blocked
 ;-----------------------------------------------------
+    call FindBotGoal
+    call CellToRowCol           ; EAX = goal row, EDX = goal column
+    mov ebx,eax                 ; EBX = goal row
+    mov ecx,edx                 ; ECX = goal column
+    movzx eax,BotCell
+    call CellToRowCol           ; EAX = bot row, EDX = bot column
+    mov TryOrder[0],CmdNone
+    mov TryOrder[1],CmdNone
+    cmp ebx,eax
+    je RowDone                  ; already on the goal's row
+    mov TryOrder[0],CmdDown     ; MOV leaves the flags alone, so JA
+    ja RowDone                  ; still sees the CMP above it
+    mov TryOrder[0],CmdUp
+RowDone:
+    cmp ecx,edx
+    je ColumnDone               ; already in the goal's column
+    mov TryOrder[1],CmdRight
+    ja ColumnDone
+    mov TryOrder[1],CmdLeft
+ColumnDone:
     mov eax,CmdNone
     ret
 ChooseBotDirection ENDP

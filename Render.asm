@@ -10,6 +10,8 @@ BotBadge     BYTE " B ",0
 StickFigure  BYTE "/|\",0
 TitleText    BYTE "FRONTIER",0
 BlankLine    BYTE PanelWidth DUP(' '),0
+BoardText    BYTE "BOARD ",0
+TurnText     BYTE "TURN ",0
 PointsText   BYTE "points   ",0
 MineWord     BYTE " mine",0
 
@@ -290,6 +292,24 @@ DrawScores PROC USES eax ebx ecx edx esi
 ; Receives: nothing
 ; Returns: nothing
 ;-----------------------------------------------------
+    mov dh,1
+    call ClearPanelLine
+    mov dl,PanelLeft
+    mov eax,yellow + (black * 16)
+    mov esi,OFFSET BoardText
+    call WriteAt
+    mov eax,BoardLevel
+    call WriteDec
+    mov dl,PanelLeft + 11
+    mov eax,white + (black * 16)
+    mov esi,OFFSET TurnText
+    call WriteAt
+    mov eax,TurnNumber
+    call WriteDec
+    mov al,'/'
+    call WriteChar
+    mov eax,MaxTurns
+    call WriteDec
     ret
 DrawScores ENDP
 

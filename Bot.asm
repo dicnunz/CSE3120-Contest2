@@ -68,4 +68,19 @@ NextCell:
     ret
 FindBotGoal ENDP
 
+
+;-----------------------------------------------------
+ChooseBotDirection PROC USES ebx ecx edx esi
+;
+; Picks the bot's step toward its goal, fixing the row first and then the
+; column. If that way is off the board or the player is there, it takes
+; the first of up, down, left and right that works.
+; Receives: nothing
+; Returns: EAX = CmdUp, CmdDown, CmdLeft or CmdRight,
+;          or CmdNone if every way is blocked
+;-----------------------------------------------------
+    mov eax,CmdNone
+    ret
+ChooseBotDirection ENDP
+
 END

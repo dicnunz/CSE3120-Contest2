@@ -67,6 +67,7 @@ CountMines PROTO
 ScoreTurn PROTO
 CellDistance PROTO              ; Bot.asm
 FindBotGoal PROTO
+ChooseBotDirection PROTO
 WriteAt PROTO                   ; Render.asm
 WriteTwoDigits PROTO
 TileBackground PROTO

@@ -75,4 +75,5 @@ DrawHeader PROTO
 DrawScreen PROTO
 ClearPanelLine PROTO
 WritePluralS PROTO
+DrawSideScore PROTO
 SetupConsole PROTO

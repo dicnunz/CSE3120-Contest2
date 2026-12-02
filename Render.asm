@@ -250,6 +250,22 @@ DrawHeader ENDP
 
 
 ;-----------------------------------------------------
+DrawSideScore PROC USES eax ebx edx esi
+;
+; Draws one side's line in the panel: its name, its points and how many
+; mines it owns.
+; Receives: DH = row, EAX = color for the name, ESI = OFFSET of the name,
+;           EBX = points, CL = CellPlayer or CellBot
+; Returns: nothing
+;-----------------------------------------------------
+    call ClearPanelLine
+    mov dl,PanelLeft
+    call WriteAt                ; YOU or BOT in the team color
+    ret
+DrawSideScore ENDP
+
+
+;-----------------------------------------------------
 DrawScreen PROC USES eax edx
 ;
 ; Draws the whole screen: the title line, the board and the side panel.

@@ -48,6 +48,22 @@ WriteTwoDigits ENDP
 
 
 ;-----------------------------------------------------
+WritePluralS PROC USES eax
+;
+; Writes an s after a word unless the count is exactly 1.
+; Receives: EAX = count
+; Returns: nothing
+;-----------------------------------------------------
+    cmp eax,1
+    je JustOne
+    mov al,'s'
+    call WriteChar
+JustOne:
+    ret
+WritePluralS ENDP
+
+
+;-----------------------------------------------------
 ClearPanelLine PROC USES eax edx esi
 ;
 ; Blanks one line of the side panel, so shorter text doesn't leave old

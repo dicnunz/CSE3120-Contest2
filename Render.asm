@@ -12,6 +12,8 @@ TitleText    BYTE "FRONTIER",0
 BlankLine    BYTE PanelWidth DUP(' '),0
 BoardText    BYTE "BOARD ",0
 TurnText     BYTE "TURN ",0
+YouText      BYTE "YOU",0
+BotText      BYTE "BOT",0
 PointsText   BYTE "points   ",0
 MineWord     BYTE " mine",0
 
@@ -310,6 +312,18 @@ DrawScores PROC USES eax ebx ecx edx esi
     call WriteChar
     mov eax,MaxTurns
     call WriteDec
+    mov dh,3
+    mov eax,lightBlue + (black * 16)
+    mov esi,OFFSET YouText
+    mov ebx,PlayerPoints
+    mov cl,CellPlayer
+    call DrawSideScore
+    mov dh,4
+    mov eax,lightRed + (black * 16)
+    mov esi,OFFSET BotText
+    mov ebx,BotPoints
+    mov cl,CellBot
+    call DrawSideScore
     ret
 DrawScores ENDP
 

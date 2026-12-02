@@ -121,5 +121,23 @@ Skip:
 ChooseBotDirection ENDP
 
 
+;-----------------------------------------------------
+BotTurn PROC USES eax ebx ecx esi edi
+;
+; Moves the bot one step toward its goal and takes any mine it lands on.
+; Receives: nothing
+; Returns: nothing
+;-----------------------------------------------------
+    call ChooseBotDirection     ; EAX = direction or CmdNone
+    mov ebx,eax
+    cmp ebx,CmdNone
+    je Stuck                    ; boxed in, the bot skips its move
+    mov esi,OFFSET BotCell
+    mov edi,OFFSET PlayerCell
+    mov cl,CellBot
+    call MoveSoldier            ; EAX = MoveDone or MoveTook
+Stuck:
+    ret
+BotTurn ENDP
 
 END

@@ -77,4 +77,5 @@ ClearPanelLine PROTO
 WritePluralS PROTO
 DrawSideScore PROTO
 DrawScores PROTO
+DrawStatus PROTO
 SetupConsole PROTO

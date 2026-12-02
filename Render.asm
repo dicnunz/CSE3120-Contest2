@@ -16,6 +16,7 @@ YouText      BYTE "YOU",0
 BotText      BYTE "BOT",0
 PointsText   BYTE "points   ",0
 MineWord     BYTE " mine",0
+YourMoveText BYTE "your move",0
 
 .code
 ;-----------------------------------------------------
@@ -329,6 +330,23 @@ DrawScores ENDP
 
 
 ;-----------------------------------------------------
+DrawStatus PROC USES eax edx esi
+;
+; Shows whose move it is on panel line 7.
+; Receives: nothing
+; Returns: nothing
+;-----------------------------------------------------
+    mov dh,7
+    call ClearPanelLine
+    mov dl,PanelLeft
+    mov eax,lightGreen + (black * 16)
+    mov esi,OFFSET YourMoveText
+    call WriteAt
+    ret
+DrawStatus ENDP
+
+
+;-----------------------------------------------------
 DrawScreen PROC USES eax edx
 ;
 ; Draws the whole screen: the title line, the board and the side panel.
@@ -338,6 +356,7 @@ DrawScreen PROC USES eax edx
     call DrawHeader
     call DrawBoard
     call DrawScores
+    call DrawStatus
     mov eax,lightGray + (black * 16)
     call SetTextColor           ; back to normal colors
     mov dh,BoardTop + BoardSize * TileHeight + 2

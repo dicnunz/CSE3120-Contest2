@@ -14,7 +14,7 @@ BoardText    BYTE "BOARD ",0
 TurnText     BYTE "TURN ",0
 YouText      BYTE "YOU",0
 BotText      BYTE "BOT",0
-PointsText   BYTE "points   ",0
+PointWord    BYTE "point",0
 MineWord     BYTE " mine",0
 YourMoveText BYTE "your move",0
 ThinkingText BYTE "bot is thinking...",0
@@ -185,7 +185,10 @@ FillRow:
     inc dh                      ; on the second row
     mov eax,ecx
     shl eax,4
+    cmp ecx,brown                ; black lettering on a free gold mine
+    je DrawMineMark
     add eax,yellow
+DrawMineMark:
     mov esi,OFFSET MineText
     call WriteAt
 NoMine:
@@ -289,8 +292,12 @@ DrawSideScore PROC USES eax ebx edx esi
     call WriteDec               ; points
     mov dl,PanelLeft + 11
     mov eax,lightGray + (black * 16)
-    mov esi,OFFSET PointsText
+    mov esi,OFFSET PointWord
     call WriteAt
+    mov eax,ebx
+    call WritePluralS
+    mov dl,PanelLeft + 20       ; mine totals align after point or points
+    call Gotoxy
     mov bl,cl
     call CountMines             ; EAX = mines this side owns
     call WriteDec

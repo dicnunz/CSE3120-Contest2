@@ -253,6 +253,13 @@ EndBoard PROC USES eax
 ; Receives: nothing
 ; Returns: nothing
 ;-----------------------------------------------------
+    mov eax,PlayerPoints
+    cmp eax,BotPoints
+    jbe RunOver                 ; a draw ends the run too
+    mov GamePhase,PhaseWon
+    jmp Done
+RunOver:
+    mov GamePhase,PhaseLost
 Done:
     ret
 EndBoard ENDP

@@ -100,8 +100,13 @@ PlayTurn PROC USES eax ebx ecx edx esi edi
     call MoveSoldier            ; EAX = MoveBlocked, MoveDone or MoveTook
     cmp eax,MoveBlocked
     je Done                     ; still your move
+    mov GamePhase,PhaseBot
+    call DrawScreen             ; show your move while the bot thinks
+    mov eax,BotDelay
+    call Delay
     call BotTurn
     call ScoreTurn
+    mov GamePhase,PhaseYou
     cmp TurnNumber,MaxTurns
     jbe Done
     call EndBoard               ; that was the last turn

@@ -17,6 +17,7 @@ BotText      BYTE "BOT",0
 PointsText   BYTE "points   ",0
 MineWord     BYTE " mine",0
 YourMoveText BYTE "your move",0
+ThinkingText BYTE "bot is thinking...",0
 
 .code
 ;-----------------------------------------------------
@@ -339,8 +340,15 @@ DrawStatus PROC USES eax edx esi
     mov dh,7
     call ClearPanelLine
     mov dl,PanelLeft
+    cmp GamePhase,PhaseBot
+    je BotThinking
     mov eax,lightGreen + (black * 16)
     mov esi,OFFSET YourMoveText
+    call WriteAt
+    ret
+BotThinking:
+    mov eax,lightRed + (black * 16)
+    mov esi,OFFSET ThinkingText
     call WriteAt
     ret
 DrawStatus ENDP

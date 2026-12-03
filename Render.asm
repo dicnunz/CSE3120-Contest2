@@ -22,6 +22,9 @@ BoardBanner  BYTE " BOARD ",0
 ClearedText  BYTE " CLEARED ",0
 NextText     BYTE "space: next board (bot +",0
 RunOverText  BYTE " RUN OVER ",0
+ClearedCount BYTE "cleared ",0
+BoardWord    BYTE " board",0
+NewRunText   BYTE "   r new run",0
 
 .code
 ;-----------------------------------------------------
@@ -410,6 +413,19 @@ RunOver:
     mov esi,OFFSET RunOverText
     call WriteAt
     call WriteScore
+    mov dh,8
+    mov dl,PanelLeft
+    mov eax,lightGray + (black * 16)
+    mov esi,OFFSET ClearedCount
+    call WriteAt
+    mov eax,BoardLevel
+    dec eax                     ; the board just lost doesn't count
+    call WriteDec
+    mov edx,OFFSET BoardWord
+    call WriteString
+    call WritePluralS
+    mov edx,OFFSET NewRunText
+    call WriteString
     ret
 DrawStatus ENDP
 

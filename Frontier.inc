@@ -86,3 +86,4 @@ DrawScores PROTO
 DrawStatus PROTO
 WriteScore PROTO
 SetupConsole PROTO
+RestoreConsole PROTO

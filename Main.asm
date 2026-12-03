@@ -47,6 +47,7 @@ RunLost:
     call NewBoard
     jmp GameLoop
 QuitGame:
+    call RestoreConsole         ; cursor back, normal colors, clear screen
     mov edx,OFFSET GoodbyeText
     call WriteString
     mov eax,BoardLevel

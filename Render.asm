@@ -489,4 +489,22 @@ SetupConsole PROC USES eax ecx edx
     ret
 SetupConsole ENDP
 
+
+;-----------------------------------------------------
+RestoreConsole PROC USES eax ecx edx
+;
+; Shows the cursor again and clears the screen in normal colors before
+; the game exits.
+; Receives: nothing
+; Returns: nothing
+; Requires: SetupConsole was called
+;-----------------------------------------------------
+    mov CursorInfo.bVisible,TRUE
+    INVOKE SetConsoleCursorInfo, OutputHandle, ADDR CursorInfo
+    mov eax,lightGray + (black * 16)
+    call SetTextColor
+    call Clrscr
+    ret
+RestoreConsole ENDP
+
 END

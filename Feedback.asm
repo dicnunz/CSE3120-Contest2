@@ -11,6 +11,8 @@ INCLUDE Frontier.inc
 Stats RunStats <>
 TitleStart BYTE "Frontier - board ",0
 TurnText   BYTE "   turn ",0
+YouText    BYTE "   you ",0
+BotText    BYTE "   bot ",0
 TitleBuf   BYTE 80 DUP(0)
 
 .code
@@ -73,6 +75,14 @@ UpdateTitle PROC USES eax ecx edx esi edi
     jbe WriteTurn
     mov eax,MaxTurns
 WriteTurn:
+    call AppendNumber
+    mov esi,OFFSET YouText
+    call AppendText
+    mov eax,PlayerPoints
+    call AppendNumber
+    mov esi,OFFSET BotText
+    call AppendText
+    mov eax,BotPoints
     call AppendNumber
     mov BYTE PTR [edi],0
     INVOKE SetConsoleTitle, ADDR TitleBuf

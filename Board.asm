@@ -243,6 +243,7 @@ ScoreTurn PROC USES eax ebx
     call CountMines
     add BotPoints,eax
     inc TurnNumber
+    call UpdateTitle
     ret
 ScoreTurn ENDP
 

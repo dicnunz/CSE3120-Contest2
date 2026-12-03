@@ -25,3 +25,20 @@ move off the board or onto the bot doesn't count, so you just try again.
 Every board is random but mirrored. A mine on tile c means there's also
 one on tile 24 - c, and the center always has one, so both corners are
 the same distance from the same mines.
+
+## How to compile and run
+
+1. Install the Irvine32 library in C:\Irvine.
+2. Open the "x86 Native Tools Command Prompt for VS" in this folder.
+3. Run build.bat. It assembles the five .asm files and links Frontier.exe.
+4. Run Frontier.exe in a console at least 80 columns wide and 25 rows tall.
+
+## Files
+
+| File | What's in it |
+|---|---|
+| `Frontier.inc` | constants, shared data and every procedure's PROTO |
+| `Main.asm` | startup, reading keys, the game loop and one turn |
+| `Board.asm` | the board, moving, mines, scoring and run mode |
+| `Bot.asm` | how the bot picks its move |
+| `Render.asm` | everything drawn on the screen |

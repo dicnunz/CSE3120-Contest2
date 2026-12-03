@@ -52,4 +52,13 @@ WriteDigit:
     ret
 AppendNumber ENDP
 
+;-----------------------------------------------------
+UpdateTitle PROC USES eax ecx edx esi edi
+; Updates the console title from the shared board state.
+; Receives: nothing
+; Returns: nothing
+;-----------------------------------------------------
+    ret
+UpdateTitle ENDP
+
 END

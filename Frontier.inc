@@ -57,6 +57,7 @@ RunStats ENDS
 EXTERNDEF Stats:RunStats
 AppendText PROTO
 AppendNumber PROTO
+UpdateTitle PROTO
 CellToRowCol PROTO              ; Board.asm
 NeighborCell PROTO
 IsOffLimits PROTO

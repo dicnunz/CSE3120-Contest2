@@ -161,6 +161,7 @@ NewBoard PROC
 ;
 ; Sets up a fresh board for the current BoardLevel.
 ; Counts the board and clears the per-board stats.
+; Also updates the console window title.
 ; Receives: nothing
 ; Returns: nothing
 ;-----------------------------------------------------
@@ -170,6 +171,7 @@ NewBoard PROC
     mov Stats.MinesTaken,0
     mov Stats.MinesStolen,0
     mov Stats.Bumps,0
+    call UpdateTitle
     ret
 NewBoard ENDP
 

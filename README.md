@@ -7,7 +7,7 @@ library. Five mines sit on a 5 by 5 board. Step on one to take it, and
 every mine you own scores a point at the end of each turn. Outscore the
 bot within 20 turns to clear the board.
 
-By Nicholas Welsh.
+By Nicholas Welsh and Nicholas Dunzelman.
 
 ## How to play
 
@@ -20,6 +20,7 @@ move off the board or onto the bot doesn't count, so you just try again.
   fewer points ends the run.
 - After a cleared board, space or enter starts the next one, with the
   bot 3 points further ahead each time. After a loss, r starts a new run.
+- The window title shows the board number, turn, and both scores.
 - q quits at any time.
 
 Every board is random but mirrored. A mine on tile c means there's also
@@ -42,3 +43,4 @@ the same distance from the same mines.
 | `Board.asm` | the board, moving, mines, scoring and run mode |
 | `Bot.asm` | how the bot picks its move |
 | `Render.asm` | everything drawn on the screen |
+| `Feedback.asm` | live console window title |

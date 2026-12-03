@@ -18,6 +18,8 @@ PointsText   BYTE "points   ",0
 MineWord     BYTE " mine",0
 YourMoveText BYTE "your move",0
 ThinkingText BYTE "bot is thinking...",0
+BoardBanner  BYTE " BOARD ",0
+ClearedText  BYTE " CLEARED ",0
 
 .code
 ;-----------------------------------------------------
@@ -357,14 +359,20 @@ WriteScore ENDP
 DrawStatus PROC USES eax edx esi
 ;
 ; Shows whose move it is on panel line 7.
+; When a board ends, line 7 shows the result and line 8 the key to press.
 ; Receives: nothing
 ; Returns: nothing
 ;-----------------------------------------------------
     mov dh,7
     call ClearPanelLine
+    mov dh,8
+    call ClearPanelLine
+    mov dh,7
     mov dl,PanelLeft
     cmp GamePhase,PhaseBot
     je BotThinking
+    cmp GamePhase,PhaseWon
+    je BoardCleared
     mov eax,lightGreen + (black * 16)
     mov esi,OFFSET YourMoveText
     call WriteAt
@@ -373,6 +381,16 @@ BotThinking:
     mov eax,lightRed + (black * 16)
     mov esi,OFFSET ThinkingText
     call WriteAt
+    ret
+BoardCleared:
+    mov eax,black + (lightGreen * 16)
+    mov esi,OFFSET BoardBanner
+    call WriteAt
+    mov eax,BoardLevel
+    call WriteDec
+    mov edx,OFFSET ClearedText
+    call WriteString
+    call WriteScore
     ret
 DrawStatus ENDP
 

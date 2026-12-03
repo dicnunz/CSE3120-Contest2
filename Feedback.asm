@@ -9,6 +9,8 @@
 INCLUDE Frontier.inc
 .data
 Stats RunStats <>
+TitleStart BYTE "Frontier - board ",0
+TitleBuf   BYTE 80 DUP(0)
 
 .code
 ;-----------------------------------------------------
@@ -58,6 +60,13 @@ UpdateTitle PROC USES eax ecx edx esi edi
 ; Receives: nothing
 ; Returns: nothing
 ;-----------------------------------------------------
+    mov edi,OFFSET TitleBuf
+    mov esi,OFFSET TitleStart
+    call AppendText
+    mov eax,BoardLevel
+    call AppendNumber
+    mov BYTE PTR [edi],0
+    INVOKE SetConsoleTitle, ADDR TitleBuf
     ret
 UpdateTitle ENDP
 

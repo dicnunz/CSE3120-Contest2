@@ -335,6 +335,25 @@ DrawScores ENDP
 
 
 ;-----------------------------------------------------
+WriteScore PROC USES eax
+;
+; Writes the score as player-bot and a space, in the current color.
+; Receives: nothing
+; Returns: nothing
+;-----------------------------------------------------
+    mov eax,PlayerPoints
+    call WriteDec
+    mov al,'-'
+    call WriteChar
+    mov eax,BotPoints
+    call WriteDec
+    mov al,' '
+    call WriteChar
+    ret
+WriteScore ENDP
+
+
+;-----------------------------------------------------
 DrawStatus PROC USES eax edx esi
 ;
 ; Shows whose move it is on panel line 7.

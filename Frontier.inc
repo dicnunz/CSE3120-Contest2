@@ -84,4 +84,5 @@ WritePluralS PROTO
 DrawSideScore PROTO
 DrawScores PROTO
 DrawStatus PROTO
+WriteScore PROTO
 SetupConsole PROTO

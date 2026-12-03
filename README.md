@@ -4,15 +4,16 @@
 
 A small strategy game against a bot, written in MASM with the Irvine32
 library. Five mines sit on a 5 by 5 board. Step on one to take it, and
-every mine you own scores a point at the end of each turn. Outscore the
-bot within 20 turns to clear the board.
+every mine you own scores a point at the end of each turn. Finish turn 20
+with more points than the bot to clear the board.
 
 By Nicholas Welsh and Nicholas Dunzelman.
 
 ## How to play
 
-Move with the arrow keys or w, a, s, d. The bot moves right after you. A
-move off the board or onto the bot doesn't count, so you just try again.
+You start as the blue `P` at the top left. The red `B` starts at the bottom
+right. Move one tile with the arrow keys or WASD. The bot moves after each
+legal move. Hitting an edge or the bot keeps your turn.
 
 - Brown tiles marked `<$$>` are free mines, blue ones are yours and red
   ones are the bot's. Stepping on the bot's mine takes it back.

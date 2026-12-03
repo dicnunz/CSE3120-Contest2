@@ -1,7 +1,7 @@
 ; Frontier feedback                               (Feedback.asm)
 
-; Program Description: Module for the window title, tile flashes,
-;   and board history.
+; Program Description: Holds the run statistics and builds the window
+;   title from the board number, turn and both scores.
 ; Author: Nicholas Dunzelman
 ; Creation Date: 11/21/2026
 ; Revisions: see the commit history

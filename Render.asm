@@ -20,6 +20,8 @@ YourMoveText BYTE "your move",0
 ThinkingText BYTE "bot is thinking...",0
 BoardBanner  BYTE " BOARD ",0
 ClearedText  BYTE " CLEARED ",0
+NextText     BYTE "space: next board (bot +",0
+RunOverText  BYTE " RUN OVER ",0
 
 .code
 ;-----------------------------------------------------
@@ -373,6 +375,8 @@ DrawStatus PROC USES eax edx esi
     je BotThinking
     cmp GamePhase,PhaseWon
     je BoardCleared
+    cmp GamePhase,PhaseLost
+    je RunOver
     mov eax,lightGreen + (black * 16)
     mov esi,OFFSET YourMoveText
     call WriteAt
@@ -390,6 +394,21 @@ BoardCleared:
     call WriteDec
     mov edx,OFFSET ClearedText
     call WriteString
+    call WriteScore
+    mov dh,8
+    mov dl,PanelLeft
+    mov eax,lightGray + (black * 16)
+    mov esi,OFFSET NextText
+    call WriteAt
+    mov eax,HeadStart
+    call WriteDec
+    mov al,')'
+    call WriteChar
+    ret
+RunOver:
+    mov eax,white + (red * 16)
+    mov esi,OFFSET RunOverText
+    call WriteAt
     call WriteScore
     ret
 DrawStatus ENDP

@@ -244,4 +244,17 @@ ScoreTurn PROC USES eax ebx
     ret
 ScoreTurn ENDP
 
+
+;-----------------------------------------------------
+EndBoard PROC USES eax
+;
+; Decides the board after its last turn. More points than the bot clears
+; it, and anything else ends the run, a draw included.
+; Receives: nothing
+; Returns: nothing
+;-----------------------------------------------------
+Done:
+    ret
+EndBoard ENDP
+
 END

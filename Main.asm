@@ -102,6 +102,9 @@ PlayTurn PROC USES eax ebx ecx edx esi edi
     je Done                     ; still your move
     call BotTurn
     call ScoreTurn
+    cmp TurnNumber,MaxTurns
+    jbe Done
+    call EndBoard               ; that was the last turn
 Done:
     ret
 PlayTurn ENDP

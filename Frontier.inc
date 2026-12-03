@@ -65,6 +65,7 @@ NewBoard PROTO
 MoveSoldier PROTO
 CountMines PROTO
 ScoreTurn PROTO
+EndBoard PROTO
 CellDistance PROTO              ; Bot.asm
 FindBotGoal PROTO
 ChooseBotDirection PROTO

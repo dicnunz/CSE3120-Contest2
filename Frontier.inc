@@ -56,6 +56,7 @@ Bumps       DWORD 0
 RunStats ENDS
 EXTERNDEF Stats:RunStats
 AppendText PROTO
+AppendNumber PROTO
 CellToRowCol PROTO              ; Board.asm
 NeighborCell PROTO
 IsOffLimits PROTO

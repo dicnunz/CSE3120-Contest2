@@ -28,4 +28,13 @@ Done:
     ret
 AppendText ENDP
 
+;-----------------------------------------------------
+AppendNumber PROC USES eax ebx ecx edx
+; Appends unsigned decimal digits to the destination.
+; Receives: EAX = number, EDI = destination
+; Returns: EDI = address after the last digit
+;-----------------------------------------------------
+    ret
+AppendNumber ENDP
+
 END

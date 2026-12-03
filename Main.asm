@@ -16,6 +16,7 @@ KeyCodes    BYTE 'w', 's', 'a', 'd', ' ', 0Dh, 'r', 'q'
 KeyCmds     BYTE CmdUp, CmdDown, CmdLeft, CmdRight
             BYTE CmdNext, CmdNext, CmdNewRun, CmdQuit
 ArrowCodes  BYTE 48h, 50h, 4Bh, 4Dh   ; scan codes of up, down, left, right
+GoodbyeText BYTE "Frontier: reached board ",0
 
 .code
 main PROC
@@ -46,6 +47,13 @@ RunLost:
     call NewBoard
     jmp GameLoop
 QuitGame:
+    mov edx,OFFSET GoodbyeText
+    call WriteString
+    mov eax,BoardLevel
+    call WriteDec
+    mov al,'.'
+    call WriteChar
+    call Crlf
     exit
 main ENDP
 

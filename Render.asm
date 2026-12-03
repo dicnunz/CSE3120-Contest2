@@ -27,6 +27,9 @@ RunOverText  BYTE " RUN OVER ",0
 ClearedCount BYTE "cleared ",0
 BoardWord    BYTE " board",0
 NewRunText   BYTE "   r new run",0
+WindowTitle  BYTE "Frontier",0
+CursorInfo   CONSOLE_CURSOR_INFO <25, TRUE>  ; cursor height in percent, shown
+OutputHandle DWORD ?
 
 .code
 ;-----------------------------------------------------
@@ -477,6 +480,11 @@ SetupConsole PROC USES eax ecx edx
 ; Receives: nothing
 ; Returns: nothing
 ;-----------------------------------------------------
+    INVOKE SetConsoleTitle, ADDR WindowTitle
+    INVOKE GetStdHandle, STD_OUTPUT_HANDLE
+    mov OutputHandle,eax
+    mov CursorInfo.bVisible,FALSE
+    INVOKE SetConsoleCursorInfo, OutputHandle, ADDR CursorInfo
     call Clrscr
     ret
 SetupConsole ENDP

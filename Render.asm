@@ -309,6 +309,10 @@ DrawScores PROC USES eax ebx ecx edx esi
     mov esi,OFFSET TurnText
     call WriteAt
     mov eax,TurnNumber
+    cmp eax,MaxTurns
+    jbe ShowTurn
+    mov eax,MaxTurns            ; after the last turn it stays at 20/20
+ShowTurn:
     call WriteDec
     mov al,'/'
     call WriteChar

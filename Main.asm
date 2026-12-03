@@ -27,7 +27,23 @@ GameLoop:
     call ReadCommand            ; AL = a Cmd value
     cmp al,CmdQuit
     je QuitGame
+    cmp GamePhase,PhaseWon
+    je BoardWon
+    cmp GamePhase,PhaseLost
+    je RunLost
     call PlayTurn               ; does nothing unless AL is a move
+    jmp GameLoop
+BoardWon:
+    cmp al,CmdNext
+    jne GameLoop                ; only space or enter goes on
+    inc BoardLevel
+    call NewBoard               ; the bot starts HeadStart points further ahead
+    jmp GameLoop
+RunLost:
+    cmp al,CmdNewRun
+    jne GameLoop                ; only r starts over
+    mov BoardLevel,1
+    call NewBoard
     jmp GameLoop
 QuitGame:
     exit

@@ -34,6 +34,21 @@ AppendNumber PROC USES eax ebx ecx edx
 ; Receives: EAX = number, EDI = destination
 ; Returns: EDI = address after the last digit
 ;-----------------------------------------------------
+    cld
+    mov ebx,10
+    xor ecx,ecx
+SplitDigit:
+    xor edx,edx
+    div ebx
+    push edx
+    inc ecx
+    cmp eax,0
+    jne SplitDigit
+WriteDigit:
+    pop eax
+    add al,'0'
+    stosb
+    loop WriteDigit
     ret
 AppendNumber ENDP
 

@@ -18,6 +18,8 @@ PointsText   BYTE "points   ",0
 MineWord     BYTE " mine",0
 YourMoveText BYTE "your move",0
 ThinkingText BYTE "bot is thinking...",0
+AheadText    BYTE "bot started ",0
+AheadEnd     BYTE " points ahead",0
 BoardBanner  BYTE " BOARD ",0
 ClearedText  BYTE " CLEARED ",0
 NextText     BYTE "space: next board (bot +",0
@@ -300,6 +302,7 @@ DrawSideScore ENDP
 DrawScores PROC USES eax ebx ecx edx esi
 ;
 ; Shows the board number, the turn, and each side's points and mines.
+; From board 2 on it also says how far ahead the bot started.
 ; Receives: nothing
 ; Returns: nothing
 ;-----------------------------------------------------
@@ -337,6 +340,22 @@ ShowTurn:
     mov ebx,BotPoints
     mov cl,CellBot
     call DrawSideScore
+    mov dh,5
+    call ClearPanelLine
+    mov ebx,BoardLevel
+    dec ebx
+    imul ebx,ebx,HeadStart      ; EBX = the bot's head start on this board
+    cmp ebx,0
+    je Done                     ; board 1 starts even
+    mov dl,PanelLeft
+    mov eax,gray + (black * 16)
+    mov esi,OFFSET AheadText
+    call WriteAt
+    mov eax,ebx
+    call WriteDec
+    mov edx,OFFSET AheadEnd
+    call WriteString
+Done:
     ret
 DrawScores ENDP
 
